@@ -18,7 +18,7 @@ metadata:
   {{- end }}
   {{- end }}
 spec:
-  {{- if .Values.deployment.replicas }}
+  {{- if and (not .Values.autoscaling.enabled) .Values.deployment.replicas }}
   replicas: {{ .Values.deployment.replicas }}
   {{- end }}
   selector:
